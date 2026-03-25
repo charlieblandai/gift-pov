@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gift Health — Zepbound Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gift-green: #1B6B4A;
+      --gift-green-light: #E8F5EE;
+      --gift-green-mid: #2D9D6B;
+      --gift-cream: #FDFBF7;
+      --gift-warm: #F7F3ED;
+      --gift-text: #1A1A1A;
+      --gift-muted: #6B7280;
+      --gift-border: #E5E1DA;
+      --gift-accent: #D97706;
+      --gift-error: #DC2626;
+      --gift-success: #059669;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-soft: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-card: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gift-cream);
+      color: var(--gift-text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--gift-green);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gift-green);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg { width: 18px; height: 18px; }
+
+    .secure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--gift-muted);
+      margin-top: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .secure-badge svg { width: 12px; height: 12px; color: var(--gift-success); }
+
+    /* Hero section */
+    .hero {
+      text-align: center;
+      padding: 28px 0 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--gift-text);
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--gift-muted);
+      line-height: 1.5;
+    }
+
+    /* Patient card */
+    .patient-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--gift-border);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .patient-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gift-green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--gift-green);
+    }
+
+    .patient-info { flex: 1; }
+
+    .patient-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--gift-text);
+    }
+
+    .patient-rx {
+      font-size: 13px;
+      color: var(--gift-muted);
+      margin-top: 2px;
+    }
+
+    .verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--gift-green-light);
+      color: var(--gift-green);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.2px;
+    }
+
+    .verified-pill svg { width: 11px; height: 11px; }
+
+    /* Dose selector */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gift-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .dose-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .dose-card {
+      background: white;
+      border: 2px solid var(--gift-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      text-align: center;
+    }
+
+    .dose-card:hover {
+      border-color: var(--gift-green-mid);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .dose-card.selected {
+      border-color: var(--gift-green);
+      background: var(--gift-green-light);
+      box-shadow: 0 0 0 1px var(--gift-green);
+    }
+
+    .dose-card.selected .dose-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .dose-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 20px;
+      height: 20px;
+      background: var(--gift-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
+    }
+
+    .dose-check svg { width: 12px; height: 12px; color: white; }
+
+    .dose-value {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--gift-text);
+      line-height: 1;
+    }
+
+    .dose-unit {
+      font-size: 13px;
+      color: var(--gift-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .dose-tag {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .dose-tag.current {
+      background: var(--gift-green-light);
+      color: var(--gift-green);
+    }
+
+    .dose-tag.previous {
+      background: #FEF3C7;
+      color: var(--gift-accent);
+    }
+
+    .dose-card.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .dose-card.disabled::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(0,0,0,0.02) 6px,
+        rgba(0,0,0,0.02) 12px
+      );
+    }
+
+    /* Info callout */
+    .callout {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #92400E;
+    }
+
+    .callout svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--gift-accent);
+    }
+
+    /* Order summary */
+    .summary-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--gift-border);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .summary-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--gift-border);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      font-size: 14px;
+      border-bottom: 1px solid #F3F0EB;
+    }
+
+    .summary-row:last-child { border-bottom: none; }
+
+    .summary-row .label { color: var(--gift-muted); }
+
+    .summary-row .value { font-weight: 600; }
+
+    .summary-row.total {
+      background: var(--gift-green-light);
+      padding: 16px 20px;
+    }
+
+    .summary-row.total .label {
+      color: var(--gift-text);
+      font-weight: 600;
+    }
+
+    .summary-row.total .value {
+      font-size: 20px;
+      font-family: 'Fraunces', serif;
+      color: var(--gift-green);
+    }
+
+    .copay-note {
+      font-size: 11px;
+      color: var(--gift-muted);
+      padding: 0 20px 14px;
+    }
+
+    /* CTA Button */
+    .cta-button {
+      width: 100%;
+      padding: 17px 24px;
+      background: var(--gift-green);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button:hover {
+      background: #155A3E;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    .cta-button:disabled {
+      background: #B8C5BE;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 28px 0 0;
+      font-size: 12px;
+      color: var(--gift-muted);
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: var(--gift-green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* Success overlay */
+    .success-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .success-overlay.visible {
+      display: flex;
+    }
+
+    .success-modal {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.15);
+      animation: slideUp 0.4s ease;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--gift-green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .success-icon svg { width: 32px; height: 32px; color: var(--gift-green); }
+
+    .success-modal h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .success-modal p {
+      font-size: 14px;
+      color: var(--gift-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .success-modal .cta-button { font-size: 15px; padding: 14px 24px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page load animation */
+    .animate-in {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: slideIn 0.5s ease forwards;
+    }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in:nth-child(1) { animation-delay: 0.05s; }
+    .animate-in:nth-child(2) { animation-delay: 0.1s; }
+    .animate-in:nth-child(3) { animation-delay: 0.15s; }
+    .animate-in:nth-child(4) { animation-delay: 0.2s; }
+    .animate-in:nth-child(5) { animation-delay: 0.25s; }
+    .animate-in:nth-child(6) { animation-delay: 0.3s; }
+    .animate-in:nth-child(7) { animation-delay: 0.35s; }
+    .animate-in:nth-child(8) { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="animate-in">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      Gift Health
+    </div>
+    <div class="secure-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Secure checkout
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero animate-in">
+    <h1>Your prescription<br>is ready</h1>
+    <p>Review your medication details and confirm to place your order.</p>
+  </div>
+
+  <!-- Patient card -->
+  <div class="patient-card animate-in">
+    <div class="patient-avatar">SJ</div>
+    <div class="patient-info">
+      <div class="patient-name">Sarah Johnson</div>
+      <div class="patient-rx">Rx #GH-20260318-4821</div>
+    </div>
+    <div class="verified-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      Verified
+    </div>
+  </div>
+
+  <!-- Dose selector -->
+  <div class="animate-in">
+    <div class="section-label">Select your dose</div>
+    <div class="dose-grid">
+      <div class="dose-card" data-dose="2.5" data-price="550" onclick="selectDose(this)">
+        <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="dose-value">2.5</div>
+        <div class="dose-unit">mg / 0.5 mL</div>
+        <div class="dose-tag previous">Previous</div>
+      </div>
+      <div class="dose-card selected" data-dose="5" data-price="550" onclick="selectDose(this)">
+        <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="dose-value">5</div>
+        <div class="dose-unit">mg / 0.5 mL</div>
+        <div class="dose-tag current">On file</div>
+      </div>
+      <div class="dose-card disabled" data-dose="7.5" data-price="550">
+        <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="dose-value">7.5</div>
+        <div class="dose-unit">mg / 0.5 mL</div>
+      </div>
+      <div class="dose-card disabled" data-dose="10" data-price="550">
+        <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="dose-value">10</div>
+        <div class="dose-unit">mg / 0.5 mL</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Callout -->
+  <div class="callout animate-in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Please confirm your dose matches what your prescriber ordered. If you need a dose change, call us at <strong>(510) 214-6812</strong>.</span>
+  </div>
+
+  <!-- Summary -->
+  <div class="summary-card animate-in">
+    <div class="summary-header">Order summary</div>
+    <div class="summary-row">
+      <span class="label">Medication</span>
+      <span class="value">Zepbound (tirzepatide)</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">Dose</span>
+      <span class="value" id="summary-dose">5 mg</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">Supply</span>
+      <span class="value">4 pens — 28 day</span>
+    </div>
+    <div class="summary-row">
+      <span class="label">Shipping</span>
+      <span class="value" style="color: var(--gift-success);">Free 2-day</span>
+    </div>
+    <div class="summary-row total">
+      <span class="label">Your copay</span>
+      <span class="value" id="summary-price">$25.00</span>
+    </div>
+    <div class="copay-note">After manufacturer savings card. Retail: $550.00</div>
+  </div>
+
+  <!-- CTA -->
+  <div class="animate-in">
+    <button class="cta-button" onclick="confirmOrder()">Confirm &amp; place order</button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer animate-in">
+    <p>Gift Health Pharmacy &bull; NABP #1234567</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- Success Modal -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Order confirmed!</h2>
+    <p>Your Zepbound <span id="confirm-dose">5 mg</span> will ship within 1 business day. You'll get a tracking number via text.</p>
+    <button class="cta-button" onclick="document.getElementById('successOverlay').classList.remove('visible')">Done</button>
+  </div>
+</div>
+
+<script>
+  let selectedDose = '5';
+
+  function selectDose(card) {
+    document.querySelectorAll('.dose-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedDose = card.dataset.dose;
+
+    document.getElementById('summary-dose').textContent = selectedDose + ' mg';
+  }
+
+  function confirmOrder() {
+    document.getElementById('confirm-dose').textContent = selectedDose + ' mg';
+    document.getElementById('successOverlay').classList.add('visible');
+  }
+</script>
+
+</body>
+</html>
