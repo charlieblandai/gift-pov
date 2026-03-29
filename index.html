@@ -533,9 +533,9 @@
 
   <!-- Patient card -->
   <div class="patient-card animate-in">
-    <div class="patient-avatar">SJ</div>
+    <div class="patient-avatar">SM</div>
     <div class="patient-info">
-      <div class="patient-name">Sarah Johnson</div>
+      <div class="patient-name">Sarah Mitchell</div>
       <div class="patient-rx">Rx #GH-20260318-4821</div>
     </div>
     <div class="verified-pill">
@@ -548,17 +548,16 @@
   <div class="animate-in">
     <div class="section-label">Select your dose</div>
     <div class="dose-grid">
-      <div class="dose-card" data-dose="2.5" data-price="550" onclick="selectDose(this)">
+      <div class="dose-card selected" data-dose="2.5" data-price="550" onclick="selectDose(this)">
         <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <div class="dose-value">2.5</div>
         <div class="dose-unit">mg / 0.5 mL</div>
-        <div class="dose-tag previous">Previous</div>
+        <div class="dose-tag current">On file</div>
       </div>
-      <div class="dose-card selected" data-dose="5" data-price="550" onclick="selectDose(this)">
+      <div class="dose-card" data-dose="5" data-price="550" onclick="selectDose(this)">
         <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
         <div class="dose-value">5</div>
         <div class="dose-unit">mg / 0.5 mL</div>
-        <div class="dose-tag current">On file</div>
       </div>
       <div class="dose-card disabled" data-dose="7.5" data-price="550">
         <div class="dose-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
@@ -588,7 +587,7 @@
     </div>
     <div class="summary-row">
       <span class="label">Dose</span>
-      <span class="value" id="summary-dose">5 mg</span>
+      <span class="value" id="summary-dose">2.5 mg</span>
     </div>
     <div class="summary-row">
       <span class="label">Supply</span>
@@ -629,13 +628,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
     <h2>Order confirmed!</h2>
-    <p>Your Zepbound <span id="confirm-dose">5 mg</span> will ship within 1 business day. You'll get a tracking number via text.</p>
+    <p>Your Zepbound <span id="confirm-dose">2.5 mg</span> will ship within 1 business day. You'll get a tracking number via text.</p>
     <button class="cta-button" onclick="document.getElementById('successOverlay').classList.remove('visible')">Done</button>
   </div>
 </div>
 
 <script>
-  let selectedDose = '5';
+  let selectedDose = '2.5';
 
   function selectDose(card) {
     document.querySelectorAll('.dose-card').forEach(c => c.classList.remove('selected'));
